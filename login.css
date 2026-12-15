@@ -1,0 +1,5 @@
+/* login.css - styles only for the login page */
+.loginpage{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;
+  background:radial-gradient(circle at 20% 30%,#ffffff14 0 2px,transparent 3px) 0 0/28px 28px,var(--main)} /* green dotted background */
+.box{width:100%;max-width:380px;display:grid;gap:12px;padding:26px}    /* the white login box */
+.box h1{font-size:30px}

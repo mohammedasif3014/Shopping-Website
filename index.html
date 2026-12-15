@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop Billing</title>
+<link rel="stylesheet" href="./common.css">
+<link rel="stylesheet" href="./home.css">
+</head>
+<body class="home">
+
+<!-- Entrance banner: shop name and address (filled in by home.js) -->
+<header class="hero">
+  <button class="logout" id="logout">Log out</button>
+  <p class="welcome">Welcome to</p>
+  <h1 id="shopName">My Shop</h1>
+  <p class="addr" id="shopAddr"></p>
+  <div class="bar"></div>
+</header>
+
+<main class="stage">
+  <!-- Step 1: ask for the billing date (shown only once, when the software is started) -->
+  <section class="card datecard" id="dateCard" hidden>
+    <h2>Start today's billing</h2>
+    <p class="mut">Choose the date for today's bills. You only need to do this once, when the software is opened.</p>
+    <input type="date" id="workDate" aria-label="Billing date">
+    <button class="pri" id="start">Start billing</button>
+  </section>
+
+  <!-- Step 2: the three main menu tiles (shown after the date is chosen) -->
+  <section id="tiles" hidden>
+    <p class="todayline">Billing date: <b id="today"></b></p>
+    <div class="tiles">
+      <a class="tile" href="create-bill.html"><span class="ico">🧾</span><h3>Create bill</h3><p>Take an order and print the bills.</p></a>
+      <a class="tile" href="add-dishes.html"><span class="ico">🍽️</span><h3>Add dishes</h3><p>Menu, photos and fixed rates. Owner password needed.</p></a>
+      <a class="tile" href="history.html"><span class="ico">📊</span><h3>History of sale</h3><p>Sales, revenue and Excel download. Owner password needed.</p></a>
+    </div>
+  </section>
+</main>
+
+<script src="./config.js"></script>
+<script src="./common.js"></script>
+<script src="./home.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login</title>
+<link rel="stylesheet" href="./common.css">   <!-- shared styles -->
+<link rel="stylesheet" href="./login.css">    <!-- styles only for this page -->
+</head>
+<body class="loginpage">
+  <!-- Login box. The ID and password are checked in login.js against config.js -->
+  <form class="card box" id="loginForm">
+    <h1 id="shopName">Shop Billing</h1>
+    <p class="mut">Please log in to open the billing software.</p>
+    <label class="mut">Login ID<input type="text" id="lid" autocomplete="username" autofocus></label>
+    <label class="mut">Password<input type="password" id="lpw" autocomplete="current-password"></label>
+    <div class="err" id="lerr"></div>                  <!-- wrong-password message appears here -->
+    <button class="pri" type="submit">Log in</button>
+  </form>
+
+  <script src="./config.js"></script>   <!-- your ID and passwords -->
+  <script src="./common.js"></script>   <!-- shared code -->
+  <script src="./login.js"></script>    <!-- code for this page -->
+</body>
+</html>

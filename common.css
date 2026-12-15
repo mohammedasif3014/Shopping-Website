@@ -1,0 +1,63 @@
+/* =====================================================================
+   common.css - styles shared by ALL pages (colours, buttons, tables, menu bar)
+   Page-specific styles are in home.css, create-bill.css, add-dishes.css, history.css, login.css
+   ===================================================================== */
+
+/* ---- Colour palette. Change a colour here and it changes on every page ---- */
+:root{
+  --bg:#f3f0ea;      /* page background */
+  --card:#fff;       /* white boxes */
+  --ink:#1d2523;     /* main text colour */
+  --mute:#6b7572;    /* grey helper text */
+  --line:#ddd8cf;    /* thin borders */
+  --main:#0e5a52;    /* dark green (menu bar, main buttons) */
+  --main2:#0a423c;   /* darker green for hover */
+  --hi:#f0b429;      /* yellow accent */
+  --bad:#b3261e;     /* red (errors, delete) */
+}
+*{box-sizing:border-box}                                   /* padding never makes boxes wider than set */
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,sans-serif} /* base text */
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;margin:0}  /* headings use a serif font */
+h2{font-size:18px;margin-bottom:10px}
+[hidden]{display:none!important}                           /* makes the HTML "hidden" attribute always work */
+
+/* ---- Top menu bar (created by SB.nav() in common.js) ---- */
+nav.top{background:var(--main);display:flex;align-items:center;gap:6px;padding:10px 16px;flex-wrap:wrap}
+nav.top a,nav.top button{color:#fff;text-decoration:none;padding:7px 12px;border-radius:6px;border:0;background:transparent;font:inherit;cursor:pointer}
+nav.top .brand{font:700 20px Georgia,serif;margin-right:auto;padding-left:0}  /* shop name on the left */
+nav.top a.on{background:#ffffff2e}                         /* highlights the page you are on */
+nav.top a:hover,nav.top button:hover{background:#ffffff1f}
+.pill{background:#ffffff26;color:#fff;border-radius:99px;padding:4px 12px;font-size:13px} /* billing date badge */
+
+/* ---- Layout boxes ---- */
+.wrap{max-width:1100px;margin:auto;padding:16px;display:grid;gap:16px}   /* centred page content */
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px} /* white box */
+
+/* ---- Form fields and buttons ---- */
+input,select,button{font:inherit}
+input[type=text],input[type=number],input[type=search],input[type=password],input[type=date],input[type=url],select{
+  border:1px solid var(--line);border-radius:6px;padding:8px;width:100%;background:#fff;color:var(--ink)}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--hi);outline-offset:1px}
+button,.btnlike{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:6px;padding:8px 12px;color:var(--ink);display:inline-block}
+button.pri{background:var(--main);color:#fff;border-color:var(--main);font-weight:600}  /* main action button */
+button.pri:hover{background:var(--main2)}
+button.x{color:var(--bad)}                                 /* delete / remove buttons */
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{min-width:0}  /* items side by side */
+.mut{color:var(--mute);font-size:13px}                     /* small grey text */
+.empty{color:var(--mute);padding:14px 0;text-align:center} /* "nothing here yet" message */
+
+/* ---- Tables ---- */
+.tablewrap{overflow-x:auto}                                /* wide tables scroll sideways on phones */
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-weight:600;font-size:13px;color:var(--mute);border-bottom:1px solid var(--line);padding:6px 4px}
+td{padding:6px 4px;border-bottom:1px solid #eee9e0;vertical-align:middle}
+.r{text-align:right}                                       /* right-align numbers */
+
+/* ---- Dish pictures ---- */
+.thumb{width:52px;height:52px;object-fit:cover;border-radius:6px;display:block;background:#efe9db}
+.ph{display:flex;align-items:center;justify-content:center;background:#efe9db;color:var(--main);font:700 28px Georgia,serif;border-radius:6px} /* placeholder letter when no image */
+
+/* ---- Owner password pop-up (created by SB.gate() in common.js) ---- */
+.gate{position:fixed;inset:0;background:var(--main);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.gate-box{background:#fff;border-radius:12px;padding:24px;width:100%;max-width:380px;display:grid;gap:10px}
+.err{color:var(--bad);min-height:18px;font-size:13px}      /* red error message line */

@@ -1,0 +1,18 @@
+/* home.css - styles only for the home (entrance) page */
+.hero{position:relative;background:radial-gradient(circle at 20% 30%,#ffffff14 0 2px,transparent 3px) 0 0/28px 28px,var(--main);
+  color:#fff;padding:70px 20px 110px;text-align:center}            /* green banner with dotted pattern */
+.logout{position:absolute;top:14px;right:14px;background:#ffffff26;color:#fff;border:0}
+.welcome{margin:0 0 6px;font-size:16px;opacity:.85}
+.hero h1{font-size:clamp(40px,9vw,84px);line-height:1.05;letter-spacing:.5px}  /* big shop name, shrinks on phones */
+.addr{margin:10px 0 0;opacity:.85}
+.bar{width:90px;height:6px;background:var(--hi);border-radius:3px;margin:22px auto 0}  /* yellow underline */
+.stage{max-width:900px;margin:-60px auto 40px;padding:0 16px}      /* pulls the boxes up over the banner */
+.datecard{max-width:420px;margin:auto;display:grid;gap:10px}
+.todayline{text-align:center;margin:0 0 14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}  /* 3 tiles, wrap on small screens */
+.tile{display:block;background:#fff;border:1px solid var(--line);border-top:5px solid var(--hi);border-radius:10px;
+  padding:22px 18px;color:var(--ink);text-decoration:none;transition:transform .15s,box-shadow .15s}
+.tile:hover{transform:translateY(-3px);box-shadow:0 8px 20px #0e5a5222}      /* tile lifts when mouse is over it */
+.tile .ico{font-size:34px}
+.tile h3{font-size:22px;margin:8px 0 4px}
+.tile p{margin:0;color:var(--mute)}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add dishes</title>
+<link rel="stylesheet" href="./common.css">
+<link rel="stylesheet" href="./add-dishes.css">
+</head>
+<body>
+<!-- The whole page stays hidden until the owner password is accepted (add-dishes.js) -->
+<div class="wrap" id="app" hidden>
+
+  <!-- 1. Add a new dish: name, fixed rate, optional image -->
+  <section class="card">
+    <h2>Add a dish</h2>
+    <div class="row">
+      <input type="text" id="mName" placeholder="Dish name" style="flex:1;min-width:150px">
+      <input type="number" id="mRate" placeholder="Rate (₹)" min="0" step="0.01" style="max-width:130px">
+      <label class="btnlike"><input type="file" id="mImg" accept="image/*" hidden><span id="mImgTxt">Add image</span></label>
+      <button class="pri" id="mAdd">Add to menu</button>
+    </div>
+    <p class="mut">Rates are fixed here. They cannot be changed while billing.</p>
+  </section>
+
+  <!-- 2. The saved menu: edit name, rate, image or delete -->
+  <section class="card">
+    <h2>Menu</h2>
+    <div class="tablewrap" id="menuBox"></div>
+  </section>
+
+  <!-- 3. Shop settings: shop name, address, paper width, Google Sheets link -->
+  <section class="card">
+    <h2>Shop settings</h2>
+    <div class="grid2">
+      <label class="mut">Shop name<input type="text" id="sShop"></label>
+      <label class="mut">Address / phone (printed on bill)<input type="text" id="sAddr"></label>
+      <label class="mut">Printer paper width
+        <select id="sPaper"><option value="80">80 mm (3 inch)</option><option value="58">58 mm (2 inch)</option></select></label>
+      <label class="mut">Google Sheets link (optional)<input type="url" id="sUrl" placeholder="Paste the Apps Script web app URL"></label>
+    </div>
+    <button class="pri" id="sSave">Save settings</button> <span class="mut" id="sMsg"></span>
+    <p class="mut">To change the login ID or passwords, edit the file <b>config.js</b> (see README).</p>
+  </section>
+</div>
+
+<script src="./config.js"></script>
+<script src="./common.js"></script>
+<script src="./add-dishes.js"></script>
+</body>
+</html>

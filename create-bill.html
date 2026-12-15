@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create bill</title>
+<link rel="stylesheet" href="./common.css">
+<link rel="stylesheet" href="./create-bill.css">
+</head>
+<body>
+<div class="wrap two">
+
+  <!-- LEFT: list of dishes. Tap a dish to add it to the bill -->
+  <section class="card">
+    <h2>Dishes</h2>
+    <input type="search" id="find" placeholder="Search dishes" aria-label="Search dishes">
+    <div class="dishes" id="dishes"></div>                 <!-- dish buttons are drawn here by create-bill.js -->
+  </section>
+
+  <!-- RIGHT: the bill being made -->
+  <section class="card">
+    <h2>Bill <span class="mut" id="billNo"></span></h2>
+    <input type="text" id="cust" placeholder="Customer name" aria-label="Customer name" autocomplete="off">
+    <div id="billBox"></div>                               <!-- bill lines are drawn here -->
+    <div class="total"><span>Total</span><b id="total">₹0.00</b></div>
+
+    <!-- Payment type check boxes (names come from PAYMENT_TYPES in config.js) -->
+    <fieldset class="pay"><legend>Payment type</legend><div id="pay"></div></fieldset>
+
+    <div class="row">
+      <button class="pri big" id="print">Print bills</button>   <!-- prints customer bill + kitchen bill -->
+      <button id="clear">Clear</button>
+    </div>
+  </section>
+</div>
+
+<!-- Hidden on screen. These two are what the printer prints (see create-bill.css) -->
+<div id="receipt"></div>   <!-- Bill 1: customer bill with prices -->
+<div id="kitchen"></div>   <!-- Bill 2: kitchen order slip, no prices -->
+
+<script src="./config.js"></script>
+<script src="./common.js"></script>
+<script src="./create-bill.js"></script>
+</body>
+</html>

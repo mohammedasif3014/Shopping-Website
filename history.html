@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>History of sale</title>
+<link rel="stylesheet" href="./common.css">
+<link rel="stylesheet" href="./history.css">
+</head>
+<body>
+<!-- Hidden until the owner password is accepted (history.js) -->
+<div class="wrap" id="app" hidden>
+
+  <!-- Date filter: everything below changes to match these dates -->
+  <section class="card">
+    <h2>Filter by date</h2>
+    <div class="row">
+      <label class="mut">From<input type="date" id="from"></label>
+      <label class="mut">To<input type="date" id="to"></label>
+      <button id="fToday">Billing date</button>
+      <button id="fAll">All dates</button>
+    </div>
+  </section>
+
+  <!-- Three big numbers: total revenue, bills, items sold -->
+  <section class="stats" id="stats"></section>
+
+  <!-- Download buttons -->
+  <section class="card">
+    <div class="row bar">
+      <h2>Download</h2>
+      <button class="pri" id="dl">Download worksheet</button>
+      <button id="bk">Backup (JSON)</button>
+      <button id="sy" hidden></button>
+    </div>
+    <p class="mut" id="syInfo"></p>
+  </section>
+
+  <section class="card"><h2>Revenue by payment type</h2><div class="tablewrap" id="pay"></div></section>
+  <section class="card"><h2>Total sales of each product</h2><div class="tablewrap" id="prod"></div></section>
+  <section class="card"><h2>Revenue by day</h2><div class="tablewrap" id="days"></div></section>
+  <section class="card"><h2>Transactions</h2><div class="tablewrap" id="tx"></div></section>
+
+  <!-- Tells the owner exactly where the sales data lives -->
+  <section class="card">
+    <h2>Where is my data stored?</h2>
+    <p id="store"></p>
+  </section>
+</div>
+
+<script src="lib/xlsx.full.min.js"></script>   <!-- Excel library (kept offline in the lib folder) -->
+<script src="./config.js"></script>
+<script src="./common.js"></script>
+<script src="./history.js"></script>
+</body>
+</html>

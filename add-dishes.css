@@ -1,0 +1,5 @@
+/* add-dishes.css - styles only for the Add dishes page */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-bottom:12px}  /* settings fields in a grid */
+.rate{width:100px!important;text-align:right}                       /* narrow rate box in the menu table */
+.thumbph{width:52px;height:52px;font-size:11px;text-align:center;border:1px dashed var(--line)}  /* "Add image" placeholder */
+td label{cursor:pointer}
